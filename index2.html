@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IdeaSpark | Creative Project Generator</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #090914;
+    --card: #141426;
+    --purple: #9b7bff;
+    --pink: #e18bff;
+    --text: #f7f5ff;
+    --muted: #a5a2b8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    background: #713bff;
+    filter: blur(180px);
+    opacity: .15;
+    top: -200px;
+    left: 30%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+nav {
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8%;
+    border-bottom: 1px solid #ffffff12;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #090914eF;
+    backdrop-filter: blur(15px);
+}
+
+.logo {
+    font-family: 'Outfit', sans-serif;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.logo span {
+    color: var(--purple);
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 14px;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: white;
+}
+
+.nav-btn {
+    background: linear-gradient(120deg, #8057ff, #c16cff);
+    color: white;
+    border: none;
+    padding: 11px 20px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.hero {
+    text-align: center;
+    padding: 105px 20px 65px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 9px 17px;
+    border: 1px solid #9b7bff55;
+    background: #9b7bff13;
+    color: #c5aaff;
+    border-radius: 30px;
+    font-size: 12px;
+    margin-bottom: 27px;
+}
+
+.hero h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(42px, 7vw, 76px);
+    line-height: 1.12;
+    font-weight: 800;
+    max-width: 850px;
+    margin: auto;
+}
+
+.gradient {
+    background: linear-gradient(90deg, #9e82ff, #e3a1ff);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    color: var(--muted);
+    max-width: 580px;
+    line-height: 1.8;
+    margin: 22px auto 30px;
+    font-size: 15px;
+}
+
+.primary-btn {
+    padding: 15px 28px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(120deg, #8057ff, #c16cff);
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.primary-btn:hover, .nav-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 35px #895eff55;
+}
+
+.section {
+    padding: 65px 8%;
+}
+
+.section-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.section-sub {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 35px;
+}
+
+.generator {
+    max-width: 1050px;
+    margin: auto;
+    padding: 35px;
+    border: 1px solid #ffffff15;
+    border-radius: 20px;
+    background: linear-gradient(145deg, #19182c, #111120);
+    box-shadow: 0 20px 60px #00000030;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    color: #d4cbe9;
+    margin-bottom: 10px;
+}
+
+select, input {
+    width: 100%;
+    padding: 15px;
+    background: #0d0d1c;
+    color: white;
+    border: 1px solid #ffffff20;
+    border-radius: 9px;
+    outline: none;
+    font-family: inherit;
+}
+
+select:focus, input:focus {
+    border-color: var(--purple);
+}
+
+.generate-btn {
+    width: 100%;
+    margin-top: 28px;
+}
+
+.results {
+    max-width: 1050px;
+    margin: 45px auto 0;
+    display: none;
+}
+
+.results-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.results-header h2 {
+    font-family: 'Outfit';
+    font-size: 25px;
+}
+
+.search-box {
+    max-width: 250px;
+    padding: 11px 14px;
+}
+
+.idea-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.idea-card {
+    background: var(--card);
+    border: 1px solid #ffffff14;
+    border-radius: 16px;
+    padding: 25px;
+    transition: .3s;
+    animation: appear .5s ease;
+}
+
+.idea-card:hover {
+    transform: translateY(-5px);
+    border-color: #9b7bff80;
+}
+
+@keyframes appear {
+    from {opacity: 0; transform: translateY(15px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+.idea-icon {
+    font-size: 30px;
+    margin-bottom: 18px;
+}
+
+.idea-card h3 {
+    font-family: 'Outfit';
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.idea-card p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.tag {
+    padding: 6px 10px;
+    background: #9b7bff17;
+    border-radius: 5px;
+    font-size: 11px;
+    color: #c7b3ff;
+}
+
+.card-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.card-actions button {
+    padding: 9px 13px;
+    border: 1px solid #ffffff20;
+    border-radius: 7px;
+    background: transparent;
+    color: white;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.card-actions button:hover {
+    background: #9b7bff30;
+}
+
+.empty {
+    color: var(--muted);
+    text-align: center;
+    padding: 30px;
+    grid-column: 1 / -1;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.feature-card {
+    background: var(--card);
+    padding: 27px;
+    border: 1px solid #ffffff12;
+    border-radius: 15px;
+    transition: .3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--purple);
+}
+
+.feature-card .icon {
+    font-size: 30px;
+    margin-bottom: 17px;
+}
+
+.feature-card h3 {
+    font-family: 'Outfit';
+    margin-bottom: 10px;
+}
+
+.feature-card p {
+    color: var(--muted);
+    line-height: 1.7;
+    font-size: 13px;
+}
+
+.about {
+    text-align: center;
+    max-width: 700px;
+    margin: auto;
+}
+
+.about p {
+    color: var(--muted);
+    line-height: 1.9;
+    margin-top: 15px;
+}
+
+footer {
+    border-top: 1px solid #ffffff15;
+    padding: 30px 8%;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+footer span {
+    color: var(--purple);
+}
+
+@media(max-width: 750px) {
+    nav { padding: 0 5%; }
+    .nav-links { display: none; }
+    .hero { padding-top: 75px; }
+    .section { padding: 50px 5%; }
+    .generator { padding: 22px; }
+    .form-grid, .idea-grid, .features {
+        grid-template-columns: 1fr;
+    }
+    .results-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+    .search-box { max-width: 100%; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">Idea<span>Spark.</span></div>
+
+    <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#generator">Generate Ideas</a>
+        <a href="#features">Features</a>
+        <a href="#about">About</a>
+    </div>
+
+    <button class="nav-btn" onclick="goToGenerator()">Get Started ↗</button>
+</nav>
+
+<section class="hero" id="home">
+
+    <div class="badge">✦ YOUR CREATIVE JOURNEY STARTS HERE</div>
+
+    <h1>
+        Turn Your Ideas Into
+        <span class="gradient">Amazing Projects.</span>
+    </h1>
+
+    <p>
+        Explore possibilities, discover innovative project concepts
+        and bring your imagination to life. Your next big idea
+        starts with one click.
+    </p>
+
+    <button class="primary-btn" onclick="goToGenerator()">
+        Explore Ideas ✨
+    </button>
+
+</section>
+
+<section class="section" id="generator">
+
+    <h2 class="section-title">Discover Your Next Project</h2>
+
+    <p class="section-sub">
+        Choose your interests and let creativity take over.
+    </p>
+
+    <div class="generator">
+
+        <div class="form-grid">
+
+            <div>
+                <label>Select Your Topic</label>
+                <select id="topic">
+                    <option value="AI">Artificial Intelligence & ML</option>
+                    <option value="Web">Web Development</option>
+                    <option value="App">App Development</option>
+                    <option value="IoT">Internet of Things</option>
+                    <option value="Cyber">Cybersecurity</option>
+                    <option value="Data">Data Science</option>
+                    <option value="Cloud">Cloud Computing</option>
+                    <option value="Blockchain">Blockchain</option>
+                    <option value="Robotics">Robotics</option>
+                    <option value="Software">Software Development</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Choose Difficulty</label>
+                <select id="level">
+                    <option value="All">All Levels</option>
+                    <option value="Beginner">Beginner</option>
+                    <option value="Intermediate">Intermediate</option>
+                    <option value="Advanced">Advanced</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Number of Ideas</label>
+                <select id="count">
+                    <option value="3">3 Ideas</option>
+                    <option value="5" selected>5 Ideas</option>
+                    <option value="8">8 Ideas</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Search Keyword (Optional)</label>
+                <input type="text" id="keyword"
+                placeholder="Example: Student, Health, Smart City">
+            </div>
+
+        </div>
+
+        <button class="primary-btn generate-btn" onclick="generateIdeas()">
+            ✨ Generate Creative Ideas
+        </button>
+
+    </div>
+
+    <div class="results" id="results">
+
+        <div class="results-header">
+            <h2>✨ Your Creative Ideas</h2>
+            <input class="search-box" id="search"
+            placeholder="Search results..." oninput="filterResults()">
+        </div>
+
+        <div class="idea-grid" id="ideaGrid"></div>
+
+    </div>
+
+</section>
+
+<section class="section" id="features">
+
+    <h2 class="section-title">Why Choose IdeaSpark?</h2>
+
+    <p class="section-sub">
+        Everything you need to start your creative journey.
+    </p>
+
+    <div class="features">
+
+        <div class="feature-card">
+            <div class="icon">💡</div>
+            <h3>Creative Discovery</h3>
+            <p>Discover fresh project concepts across multiple technology domains.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="icon">⚡</div>
+            <h3>Instant Generation</h3>
+            <p>Generate project suggestions instantly based on your selected interests.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="icon">🎯</div>
+            <h3>All Skill Levels</h3>
+            <p>Explore beginner, intermediate and advanced project concepts.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="icon">❤️</div>
+            <h3>Save Your Favourites</h3>
+            <p>Keep your favourite project ideas in your browser for later.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="icon">🚀</div>
+            <h3>Build Something Great</h3>
+            <p>Turn your inspiration into practical learning experiences.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="icon">🌐</div>
+            <h3>Multiple Domains</h3>
+            <p>Explore ideas in AI, IoT, Web, App Development and more.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="section" id="about">
+
+    <div class="about">
+        <h2 class="section-title">
+            About <span class="gradient">IdeaSpark</span>
+        </h2>
+
+        <p>
+            IdeaSpark is a creative project discovery platform designed
+            to help students, developers and innovators find inspiration.
+            We believe every great innovation begins with a simple idea.
+            Explore, imagine, experiment and create something meaningful.
+        </p>
+
+        <br>
+
+        <h3>Think Different. Create Something Extraordinary.</h3>
+    </div>
+
+</section>
+
+<footer>
+    <p>© 2026 <span>IdeaSpark</span>. Made for Creative Minds. ✨</p>
+</footer>
+
+<script>
+
+// Project idea database
+
+const database = {
+
+AI: [
+["AI Study Companion","An intelligent learning assistant that creates quizzes, summarizes notes and explains academic topics.","Beginner","Python, NLP, Streamlit","📚"],
+["Smart Resume Analyzer","An application that evaluates resumes and suggests improvements based on job descriptions.","Intermediate","Python, NLP, Flask","📄"],
+["Plant Disease Detection","An image-based system that identifies common plant diseases using machine learning.","Intermediate","Python, CNN, OpenCV","🌱"],
+["AI Personal Finance Assistant","A smart application that categorizes expenses and provides spending insights.","Advanced","Python, ML, Django","💰"],
+["Sign Language Recognition","A system that recognizes hand gestures and converts them into text.","Advanced","Python, OpenCV, Deep Learning","🤟"],
+["Smart Career Recommendation","A recommendation platform that suggests career paths based on skills and interests.","Intermediate","Python, ML, Flask","🎯"],
+["AI-Based Waste Classifier","An image classification system that identifies different categories of waste.","Intermediate","Python, TensorFlow, CNN","♻️"],
+["Voice-Based Campus Assistant","A voice assistant that answers common student queries about college services.","Advanced","Python, Speech Recognition, NLP","🎙️"]
+],
+
+Web: [
+["Campus Connect","A student platform for sharing announcements, events and academic resources.","Beginner","HTML, CSS, JavaScript","🎓"],
+["Digital Time Capsule","A platform where users preserve messages and memories for future dates.","Intermediate","HTML, CSS, JavaScript","⏳"],
+["SkillSwap Community","A website where people exchange skills and learning opportunities.","Intermediate","HTML, CSS, JavaScript","🤝"],
+["Smart Event Planner","A website for organizing events, registrations and schedules.","Beginner","HTML, CSS, JavaScript","🎉"],
+["EcoTrack Dashboard","A dashboard that helps users track daily eco-friendly activities.","Intermediate","HTML, CSS, JavaScript","🌍"],
+["Online Portfolio Builder","A tool that helps students create personalized portfolios.","Advanced","HTML, CSS, JavaScript","💼"]
+],
+
+App: [
+["Student Expense Tracker","A mobile application to manage daily expenses and savings.","Beginner","Flutter, Dart, SQLite","💳"],
+["Campus Navigation App","An app that helps students find classrooms, labs and campus facilities.","Intermediate","Flutter, Firebase","🗺️"],
+["Daily Habit Tracker","An application for recording habits and monitoring personal goals.","Beginner","Flutter, Dart","📅"],
+["Smart Attendance Manager","An application for managing attendance records and notifications.","Advanced","Flutter, Firebase","📝"],
+["Medicine Reminder App","An app that helps users organize medication reminders.","Intermediate","Flutter, SQLite","💊"]
+],
+
+IoT: [
+["Smart Plant Monitoring","Monitor soil moisture and environmental conditions for plants.","Beginner","Arduino, Sensors, C++","🪴"],
+["Smart Home Controller","Control home appliances through a connected interface.","Intermediate","ESP32, IoT, Firebase","🏠"],
+["Air Quality Monitoring","Monitor environmental air quality using connected sensors.","Intermediate","ESP32, Sensors, IoT","🌫️"],
+["Smart Water Management","Monitor water levels and detect possible water wastage.","Advanced","Arduino, Sensors, IoT","💧"],
+["Intelligent Parking System","Display available parking spaces using sensors.","Advanced","ESP32, Ultrasonic Sensor","🚗"]
+],
+
+Cyber: [
+["ScamLens","A tool that classifies suspicious messages and URLs into risk categories.","Intermediate","Python, NLP, Streamlit","🛡️"],
+["Password Strength Checker","A web tool that evaluates password strength and provides safety tips.","Beginner","HTML, CSS, JavaScript","🔐"],
+["Phishing Awareness Platform","An educational platform that teaches users how to identify phishing attempts.","Beginner","HTML, CSS, JavaScript","🎣"],
+["Secure File Vault","A personal application for protecting files using encryption.","Advanced","Python, Cryptography","📁"],
+["Cyber Safety Dashboard","A dashboard containing cybersecurity awareness resources and safety checklists.","Intermediate","Python, Flask, HTML","🔒"]
+],
+
+Data: [
+["Student Performance Analyzer","Analyze academic records and visualize student performance trends.","Beginner","Python, Pandas, Matplotlib","📊"],
+["Movie Recommendation System","Suggest movies based on user preferences and ratings.","Intermediate","Python, Pandas, ML","🎬"],
+["Weather Data Visualizer","Visualize weather information and identify trends.","Intermediate","Python, Pandas, Charts","🌦️"],
+["Public Transport Data Analysis","Analyze public transport patterns using sample datasets.","Advanced","Python, Pandas, Power BI","🚌"],
+["Retail Sales Predictor","Analyze sales records and estimate future sales trends.","Advanced","Python, ML, Scikit-learn","📈"]
+],
+
+Cloud: [
+["Cloud Notes Manager","A cloud-based application to store and organize notes.","Beginner","HTML, JavaScript, Firebase","☁️"],
+["Online File Organizer","Organize uploaded documents into categorized cloud storage.","Intermediate","Python, Cloud Storage","📂"],
+["Cloud-Based Task Manager","Manage tasks and synchronize them across devices.","Intermediate","React, Firebase","✅"],
+["Server Health Dashboard","Display server performance and monitoring information.","Advanced","Python, Cloud, APIs","🖥️"]
+],
+
+Blockchain: [
+["Digital Certificate Verifier","A prototype for verifying certificate authenticity using blockchain concepts.","Intermediate","Solidity, Web3.js","📜"],
+["Decentralized Voting Prototype","A learning prototype demonstrating transparent digital voting concepts.","Advanced","Solidity, Blockchain","🗳️"],
+["Supply Chain Tracker","Track product movement through a blockchain-based prototype.","Advanced","Solidity, Web3.js","📦"],
+["Digital Identity Prototype","Explore decentralized identity verification concepts.","Advanced","Blockchain, Solidity","🪪"]
+],
+
+Robotics: [
+["Obstacle Detection Robot","A robot prototype that detects obstacles using sensors.","Beginner","Arduino, C++, Sensors","🤖"],
+["Smart Line Following Robot","A robot that follows a predefined path using sensors.","Intermediate","Arduino, C++","🛞"],
+["Voice Controlled Robot","A robot prototype that responds to voice commands.","Advanced","Arduino, Bluetooth, Sensors","🎮"],
+["Smart Waste Sorting Robot","A prototype that identifies and sorts different waste categories.","Advanced","Arduino, Sensors, Python","♻️"]
+],
+
+Software: [
+["Personal Productivity Manager","A desktop application for organizing tasks and schedules.","Beginner","Java, Swing, MySQL","📋"],
+["Library Management System","A system to manage books, students and borrowing records.","Beginner","Java, MySQL","📚"],
+["Smart Inventory Manager","Manage product stock and generate inventory reports.","Intermediate","Java, JDBC, MySQL","📦"],
+["Online Examination System","A software application for conducting quizzes and evaluating answers.","Advanced","Java, MySQL, JDBC","📝"]
+]
+
+};
+
+let displayedIdeas = [];
+
+// Navigate to generator
+
+function goToGenerator() {
+    document.getElementById("generator").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+// Generate ideas
+
+function generateIdeas() {
+
+    const topic = document.getElementById("topic").value;
+    const level = document.getElementById("level").value;
+    const count = Number(document.getElementById("count").value);
+    const keyword = document.getElementById("keyword").value.toLowerCase();
+
+    let ideas = database[topic];
+
+    if(level !== "All") {
+        ideas = ideas.filter(idea => idea[2] === level);
+    }
+
+    if(keyword) {
+        ideas = ideas.filter(idea =>
+            (idea[0] + " " + idea[1] + " " + idea[3])
+            .toLowerCase().includes(keyword)
+        );
+    }
+
+    ideas = [...ideas].sort(() => Math.random() - 0.5);
+
+    displayedIdeas = ideas.slice(0, count);
+
+    const grid = document.getElementById("ideaGrid");
+
+    grid.innerHTML = "";
+
+    if(displayedIdeas.length === 0) {
+        grid.innerHTML = `
+        <div class="empty">
+            No matching ideas found. Try another topic or keyword.
+        </div>`;
+    }
+
+    displayedIdeas.forEach((idea, index) => {
+
+        grid.innerHTML += `
+        <div class="idea-card">
+
+            <div class="idea-icon">${idea[4]}</div>
+
+            <h3>${idea[0]}</h3>
+
+            <p>${idea[1]}</p>
+
+            <div class="tags">
+                <span class="tag">${idea[2]}</span>
+                <span class="tag">${idea[3]}</span>
+            </div>
+
+            <div class="card-actions">
+
+                <button onclick="copyIdea(${index})">
+                    📋 Copy
+                </button>
+
+                <button onclick="saveIdea(${index})">
+                    ❤️ Save
+                </button>
+
+            </div>
+
+        </div>`;
+    });
+
+    document.getElementById("results").style.display = "block";
+
+    document.getElementById("results").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+// Copy idea
+
+function copyIdea(index) {
+
+    const idea = displayedIdeas[index];
+
+    const text = `
+Project: ${idea[0]}
+
+Description: ${idea[1]}
+
+Difficulty: ${idea[2]}
+
+Technologies: ${idea[3]}
+    `;
+
+    navigator.clipboard.writeText(text)
+    .then(() => alert("Project idea copied successfully!"))
+    .catch(() => alert("Clipboard access is unavailable in this browser."));
+}
+
+// Save favourite ideas
+
+function saveIdea(index) {
+
+    const idea = displayedIdeas[index];
+
+    let saved = JSON.parse(localStorage.getItem("savedIdeas")) || [];
+
+    if(saved.some(item => item[0] === idea[0])) {
+        alert("This idea is already saved!");
+        return;
+    }
+
+    saved.push(idea);
+
+    localStorage.setItem("savedIdeas", JSON.stringify(saved));
+
+    alert("❤️ Idea saved successfully!");
+}
+
+// Search displayed results
+
+function filterResults() {
+
+    const search = document.getElementById("search")
+    .value.toLowerCase();
+
+    const cards = document.querySelectorAll(".idea-card");
+
+    cards.forEach(card => {
+
+        card.style.display =
+        card.innerText.toLowerCase().includes(search)
+        ? "block" : "none";
+
+    });
+}
+
+</script>
+
+</body>
+</html>
